@@ -1,0 +1,19 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.ProyectoFinal" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/verde_principal</item>
+        <item name="colorOnPrimary">@color/blanco</item>
+        <item name="colorPrimaryContainer">@color/verde_pastel</item>
+        <item name="colorOnPrimaryContainer">@color/texto_primario</item>
+        <item name="colorSecondary">@color/verde_claro</item>
+        <item name="colorOnSecondary">@color/texto_primario</item>
+        <item name="colorSurface">@color/blanco</item>
+        <item name="colorOnSurface">@color/texto_primario</item>
+        <item name="colorSurfaceVariant">@color/gris_fondo</item>
+        <item name="android:windowBackground">@color/blanco</item>
+        <item name="android:textColorPrimary">@color/texto_primario</item>
+        <item name="android:textColorSecondary">@color/texto_secundario</item>
+    </style>
+
+    <style name="Theme.ProyectoFinal" parent="Base.Theme.ProyectoFinal" />
+</resources>

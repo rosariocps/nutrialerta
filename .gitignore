@@ -1,0 +1,57 @@
+# =====================================================================
+# NutriAlerta - .gitignore
+# =====================================================================
+
+# -----------------------------
+# Android / Kotlin / Gradle
+# -----------------------------
+app-android/build/
+app-android/**/build/
+app-android/.gradle/
+app-android/.idea/
+app-android/.kotlin/
+app-android/.cxx/
+app-android/captures/
+app-android/local.properties
+app-android/**/*.iml
+app-android/**/*.hprof
+app-android/**/output-metadata.json
+app-android/**/*.apk
+app-android/**/*.aab
+app-android/**/*.ap_
+app-android/**/*.dex
+
+# -----------------------------
+# Node.js / Backend
+# -----------------------------
+backend/node_modules/
+backend/npm-debug.log
+backend/yarn-error.log
+backend/.env
+backend/.env.local
+backend/*.log
+
+# -----------------------------
+# IDEs y editores
+# -----------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# Sistema operativo
+# -----------------------------
+desktop.ini
+$RECYCLE.BIN/
+ehthumbs.db
+
+# -----------------------------
+# Temporales
+# -----------------------------
+*.tmp
+*.temp
+*.bak
+*.orig

@@ -1,0 +1,796 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/blanco"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_gradient_verde"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="20dp">
+
+        <TextView
+            android:id="@+id/txtIndicador"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Paso 1 de 4"
+            android:textColor="@color/blanco"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/txtCerrarSesion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:text="Cerrar sesión"
+            android:textAllCaps="false"
+            android:textColor="@color/verde_oscuro"
+            android:textSize="11sp"
+            app:backgroundTint="@color/blanco"
+            app:cornerRadius="20dp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:id="@+id/paso1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Cuéntanos sobre ti"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    android:text="Empecemos con lo básico"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Nombre"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtNombre"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="Opcional"
+                    android:inputType="textPersonName"
+                    android:paddingHorizontal="0dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="@color/texto_primario"
+                    android:textColorHint="@color/texto_terciario"
+                    android:textSize="15sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/verde_claro" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Fecha de nacimiento *"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtFechaNacimiento"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:focusable="false"
+                    android:hint="Toca para seleccionar"
+                    android:paddingHorizontal="0dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="@color/texto_primario"
+                    android:textColorHint="@color/texto_terciario"
+                    android:textSize="15sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/verde_claro" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Sexo *"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/rgSexo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbMasculino"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/verde_principal"
+                        android:text="Masculino"
+                        android:textColor="@color/texto_primario" />
+
+                    <RadioButton
+                        android:id="@+id/rbFemenino"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/verde_principal"
+                        android:text="Femenino"
+                        android:textColor="@color/texto_primario" />
+
+                    <RadioButton
+                        android:id="@+id/rbOtro"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/verde_principal"
+                        android:text="Otro"
+                        android:textColor="@color/texto_primario" />
+                </RadioGroup>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Datos físicos"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Opcional. Sirven para calcular tu IMC"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Peso (kg)"
+                            android:textColor="@color/verde_oscuro"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <EditText
+                            android:id="@+id/edtPeso"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:background="@null"
+                            android:hint="Ej. 55.5"
+                            android:inputType="numberDecimal"
+                            android:maxLength="5"
+                            android:paddingHorizontal="0dp"
+                            android:paddingVertical="8dp"
+                            android:textColor="@color/texto_primario"
+                            android:textColorHint="@color/texto_terciario"
+                            android:textSize="15sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/verde_claro" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Altura (cm)"
+                            android:textColor="@color/verde_oscuro"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <EditText
+                            android:id="@+id/edtAltura"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:background="@null"
+                            android:hint="Ej. 165"
+                            android:inputType="number"
+                            android:maxLength="3"
+                            android:paddingHorizontal="0dp"
+                            android:paddingVertical="8dp"
+                            android:textColor="@color/texto_primario"
+                            android:textColorHint="@color/texto_terciario"
+                            android:textSize="15sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/verde_claro" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/paso2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Condiciones de salud"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:text="Marca todas las que apliquen a ti"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp" />
+
+                <CheckBox
+                    android:id="@+id/cbDiabetes1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Diabetes tipo 1"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbDiabetes2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Diabetes tipo 2"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbHipertension"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Hipertensión arterial"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbColesterol"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Colesterol alto"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbCeliaquia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Celiaquía"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbCardiovascular"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Enfermedad cardiovascular"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbObesidad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Obesidad"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbHipotiroidismo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Hipotiroidismo"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbAnemia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Anemia"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbIntestinoIrritable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Síndrome de intestino irritable"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbEmbarazo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Embarazo"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbLactancia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Lactancia"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Otra condición"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtOtrasCondiciones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="Escríbela aquí (opcional)"
+                    android:inputType="text"
+                    android:maxLines="2"
+                    android:paddingHorizontal="0dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="@color/texto_primario"
+                    android:textColorHint="@color/texto_terciario"
+                    android:textSize="15sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/verde_claro" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/paso3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Alergias alimentarias"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:text="Marca los alimentos a los que eres alérgico"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp" />
+
+                <CheckBox
+                    android:id="@+id/cbGluten"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Gluten (trigo, cebada, centeno)"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbLacteos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Lácteos (leche, queso, yogur)"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbFrutosSecos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Frutos secos"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbMani"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Maní / cacahuete"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbHuevo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Huevo"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbMariscos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Mariscos"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbPescado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Pescado"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbSoja"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Soja"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbSesamo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Sésamo"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbSulfitos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Sulfitos"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Otras alergias"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtOtrasAlergias"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="Sepáralas por comas (opcional)"
+                    android:inputType="text"
+                    android:maxLines="2"
+                    android:paddingHorizontal="0dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="@color/texto_primario"
+                    android:textColorHint="@color/texto_terciario"
+                    android:textSize="15sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/verde_claro" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/paso4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Dieta y preferencias"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:text="¿Sigues algún tipo de dieta?"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Tipo de dieta"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/rgDieta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/rbSinRestricciones"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/verde_principal"
+                        android:checked="true"
+                        android:paddingStart="8dp"
+                        android:text="Sin restricciones"
+                        android:textColor="@color/texto_primario"
+                        android:textSize="14sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbVegetariano"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/verde_principal"
+                        android:paddingStart="8dp"
+                        android:text="Vegetariano (sin carne ni pescado)"
+                        android:textColor="@color/texto_primario"
+                        android:textSize="14sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbVegano"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/verde_principal"
+                        android:paddingStart="8dp"
+                        android:text="Vegano (sin productos animales)"
+                        android:textColor="@color/texto_primario"
+                        android:textSize="14sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbPescatariano"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/verde_principal"
+                        android:paddingStart="8dp"
+                        android:text="Pescatariano"
+                        android:textColor="@color/texto_primario"
+                        android:textSize="14sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbKeto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/verde_principal"
+                        android:paddingStart="8dp"
+                        android:text="Keto / baja en carbohidratos"
+                        android:textColor="@color/texto_primario"
+                        android:textSize="14sp" />
+                </RadioGroup>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="20dp"
+                    android:background="@color/verde_claro" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Preferencias adicionales"
+                    android:textColor="@color/verde_oscuro"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Alertas extra que la app te dará"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/cbBajoSodio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Bajo en sodio"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbBajoAzucar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Bajo en azúcar"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbSinGluten"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Sin gluten"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbBajoGrasa"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/verde_principal"
+                    android:paddingStart="8dp"
+                    android:text="Bajo en grasas saturadas"
+                    android:textColor="@color/texto_primario"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/blanco"
+        android:elevation="4dp"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAnterior"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="Anterior"
+            android:textAllCaps="false"
+            android:textColor="@color/verde_oscuro"
+            app:cornerRadius="24dp"
+            app:strokeColor="@color/verde_oscuro" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSiguiente"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="Siguiente"
+            android:textAllCaps="false"
+            android:textColor="@color/blanco"
+            app:backgroundTint="@color/verde_principal"
+            app:cornerRadius="24dp" />
+
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:visibility="gone" />
+
+</LinearLayout>

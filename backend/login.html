@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriAlerta · Acceso administrativo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #66BB6A 0%, #A5D6A7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 32px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .login-header img {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 16px rgba(102, 187, 106, 0.25);
+        }
+        .login-header h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1F2937;
+            margin-bottom: 4px;
+        }
+        .login-header p {
+            font-size: 0.85rem;
+            color: #6B7280;
+        }
+
+        .campo {
+            margin-bottom: 18px;
+        }
+        .campo label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #43A047;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .campo input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: #1F2937;
+            background: #F9FAFB;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .campo input:focus {
+            outline: none;
+            border-color: #66BB6A;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 187, 106, 0.12);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #43A047;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 8px;
+        }
+        .btn-login:hover:not(:disabled) {
+            background: #388E3C;
+        }
+        .btn-login:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        .btn-login:disabled {
+            background: #9CA3AF;
+            cursor: not-allowed;
+        }
+
+        .mensaje-error {
+            background: #FEE2E2;
+            color: #C62828;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            border-left: 4px solid #C62828;
+            display: none;
+        }
+        .mensaje-error.visible {
+            display: block;
+        }
+
+        .volver {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .volver a {
+            font-size: 0.85rem;
+            color: #6B7280;
+            text-decoration: none;
+        }
+        .volver a:hover {
+            color: #43A047;
+        }
+
+        .nota-privacidad {
+            margin-top: 20px;
+            padding: 12px 14px;
+            background: #F3F4F6;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            color: #6B7280;
+            text-align: center;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="login-header">
+        <img src="icon.png" alt="NutriAlerta" onerror="this.style.display='none'"/>
+        <h1>Acceso administrativo</h1>
+        <p>Ingresa tus credenciales para acceder al panel</p>
+    </div>
+
+    <div id="mensaje-error" class="mensaje-error"></div>
+
+    <form id="form-login" autocomplete="off">
+        <div class="campo">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario" required autocomplete="off" spellcheck="false"/>
+        </div>
+
+        <div class="campo">
+            <label for="clave">Clave</label>
+            <input type="password" id="clave" name="clave" required autocomplete="off"/>
+        </div>
+
+        <button type="submit" id="btn-login" class="btn-login">Ingresar</button>
+    </form>
+
+    <div class="volver">
+        <a href="/">Volver al portal</a>
+    </div>
+
+    <div class="nota-privacidad">
+        Acceso restringido al equipo administrativo del proyecto NutriAlerta
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('form-login');
+    const btnLogin = document.getElementById('btn-login');
+    const mensajeError = document.getElementById('mensaje-error');
+
+    function mostrarError(texto) {
+        mensajeError.textContent = texto;
+        mensajeError.classList.add('visible');
+    }
+
+    function ocultarError() {
+        mensajeError.classList.remove('visible');
+        mensajeError.textContent = '';
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        ocultarError();
+
+        const usuario = document.getElementById('usuario').value.trim();
+        const clave = document.getElementById('clave').value;
+
+        if (!usuario || !clave) {
+            mostrarError('Completa ambos campos.');
+            return;
+        }
+
+        btnLogin.disabled = true;
+        btnLogin.textContent = 'Verificando...';
+
+        try {
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ usuario, clave })
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.ok) {
+                btnLogin.textContent = 'Acceso concedido';
+                // Redirigir al panel
+                window.location.href = '/admin';
+            } else {
+                mostrarError(data.error || 'No se pudo iniciar sesion');
+                btnLogin.disabled = false;
+                btnLogin.textContent = 'Ingresar';
+            }
+        } catch (err) {
+            mostrarError('Error de conexion. Intenta de nuevo.');
+            btnLogin.disabled = false;
+            btnLogin.textContent = 'Ingresar';
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriAlerta · Panel de gestion</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            background: #F9FAFB;
+            color: #1F2937;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #43A047 0%, #66BB6A 100%);
+            color: white;
+            padding: 32px 24px;
+            box-shadow: 0 4px 16px rgba(67, 160, 71, 0.2);
+        }
+        header .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        header h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+        }
+        header .subtitulo {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        header .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        header .header-acciones {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-logout {
+            background: white;
+            color: #43A047;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-logout:hover {
+            background: #F3F4F6;
+        }
+        .btn-logout:active {
+            transform: scale(0.97);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .seccion-titulo {
+            font-size: 0.75rem;
+            color: #6B7280;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            margin-top: 8px;
+            padding-left: 4px;
+        }
+
+        .grid-metricas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .metrica {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .metrica .label {
+            font-size: 0.75rem;
+            color: #6B7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .metrica .valor {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #43A047;
+            line-height: 1;
+        }
+        .metrica .detalle {
+            font-size: 0.85rem;
+            color: #6B7280;
+            margin-top: 4px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 24px;
+        }
+        .panel h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 4px;
+        }
+        .panel .panel-sub {
+            font-size: 0.85rem;
+            color: #6B7280;
+            margin-bottom: 20px;
+        }
+
+        .vacio {
+            color: #9CA3AF;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .consejo-actual {
+            background: linear-gradient(135deg, #E8F5E9 0%, #FFFFFF 100%);
+            border: 1px solid #C8E6C9;
+            border-radius: 14px;
+            padding: 22px;
+        }
+        .consejo-actual .badge-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 0.72rem;
+            color: white;
+            background: #43A047;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .consejo-actual h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+        .consejo-actual .texto {
+            font-size: 0.95rem;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .consejo-actual .fuente {
+            font-size: 0.78rem;
+            color: #6B7280;
+            font-style: italic;
+        }
+
+        .sugerencias-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .sugerencia-item {
+            padding: 14px 16px;
+            background: #F9FAFB;
+            border-radius: 10px;
+            border-left: 4px solid #66BB6A;
+        }
+        .sugerencia-item .sugerencia-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.82rem;
+        }
+        .sugerencia-item .sugerencia-usuario {
+            color: #43A047;
+            font-weight: 700;
+        }
+        .sugerencia-item .sugerencia-tiempo {
+            color: #9CA3AF;
+            font-size: 0.75rem;
+        }
+        .sugerencia-item .sugerencia-mensaje {
+            color: #374151;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .sugerencia-item .sugerencia-correo {
+            color: #6B7280;
+            font-size: 0.75rem;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: #6B7280;
+            font-size: 0.8rem;
+        }
+
+        .refresh-btn {
+            background: white;
+            border: 1px solid #C8E6C9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #43A047;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .refresh-btn:hover {
+            background: #E8F5E9;
+        }
+
+        .actualizado {
+            color: #6B7280;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="contenedor">
+        <div>
+            <h1>Panel de gestion</h1>
+            <p class="subtitulo">NutriAlerta · Vista general del sistema</p>
+        </div>
+        <div class="header-acciones">
+            <span class="badge">Acceso restringido</span>
+            <button class="btn-logout" onclick="cerrarSesion()">Cerrar sesion</button>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <p class="seccion-titulo">Estado del sistema</p>
+
+    <div class="grid-metricas">
+        <div class="metrica">
+            <div class="label">Sistema activo</div>
+            <div class="valor" id="uptime">—</div>
+            <div class="detalle">desde el último inicio</div>
+        </div>
+        <div class="metrica">
+            <div class="label">Actividad total</div>
+            <div class="valor" id="total-requests">—</div>
+            <div class="detalle">interacciones registradas</div>
+        </div>
+        <div class="metrica">
+            <div class="label">Visitas al sitio web</div>
+            <div class="valor" id="landing-visits">—</div>
+            <div class="detalle">personas que entraron a la web</div>
+        </div>
+        <div class="metrica">
+            <div class="label">Ingresos a este panel</div>
+            <div class="valor" id="admin-visits">—</div>
+            <div class="detalle">consultas administrativas</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Sugerencias de tus usuarios</h2>
+        <p class="panel-sub">Mensajes que los usuarios te han enviado desde la app (<span id="total-sugerencias">0</span> en total)</p>
+        <div id="sugerencias-container" class="sugerencias-lista">
+            <p class="vacio">Aun no se han recibido sugerencias.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Consejo activo hoy</h2>
+        <p class="panel-sub">Este es el consejo que se esta entregando a los usuarios hoy</p>
+        <div id="consejo-actual-container">
+            <p class="vacio">Cargando consejo actual...</p>
+        </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;">
+        <span class="actualizado">Actualizado: <span id="ultima-actualizacion">—</span></span>
+        <button class="refresh-btn" onclick="cargarStats()">Actualizar ahora</button>
+    </div>
+
+</main>
+
+<footer>
+    NutriAlerta · Panel de gestion · Acceso protegido y de uso interno
+</footer>
+
+<script>
+    async function cargarStats() {
+        try {
+            const response = await fetch('/api/admin/stats');
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const s = await response.json();
+
+            document.getElementById('uptime').textContent = s.uptime.legible;
+            document.getElementById('total-requests').textContent = s.totalRequests.toLocaleString('es-ES');
+            document.getElementById('landing-visits').textContent = s.landingVisits.toLocaleString('es-ES');
+            document.getElementById('admin-visits').textContent = s.adminVisits.toLocaleString('es-ES');
+
+            // Sugerencias
+            const totalSugEl = document.getElementById('total-sugerencias');
+            if (totalSugEl) totalSugEl.textContent = s.totalSugerencias || 0;
+            const sugContainer = document.getElementById('sugerencias-container');
+            if (s.sugerencias && s.sugerencias.length > 0) {
+                sugContainer.innerHTML = s.sugerencias.map(su => {
+                    const usuario = su.usuario || 'Usuario anonimo';
+                    const correo = su.correo ? `<div class="sugerencia-correo">Contacto: ${escapeHtml(su.correo)}</div>` : '';
+                    return `
+                        <div class="sugerencia-item">
+                            <div class="sugerencia-header">
+                                <span class="sugerencia-usuario">${escapeHtml(usuario)}</span>
+                                <span class="sugerencia-tiempo">${formatearFecha(su.timestamp)}</span>
+                            </div>
+                            <div class="sugerencia-mensaje">${escapeHtml(su.mensaje || '')}</div>
+                            ${correo}
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                sugContainer.innerHTML = '<p class="vacio">Aun no se han recibido sugerencias.</p>';
+            }
+
+            // Consejo activo hoy
+            const consejoContainer = document.getElementById('consejo-actual-container');
+            if (s.consejoActual) {
+                const c = s.consejoActual;
+                consejoContainer.innerHTML = `
+                    <div class="consejo-actual">
+                        <span class="badge-categoria">${escapeHtml(c.categoria || '')}</span>
+                        <h3>${escapeHtml(c.titulo || '')}</h3>
+                        <p class="texto">${escapeHtml(c.consejo || '')}</p>
+                        <p class="fuente">Fuente: ${escapeHtml(c.fuente || '')}</p>
+                    </div>
+                `;
+            } else {
+                consejoContainer.innerHTML = '<p class="vacio">No hay consejo activo.</p>';
+            }
+
+            document.getElementById('ultima-actualizacion').textContent = new Date().toLocaleTimeString('es-ES');
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    function formatearFecha(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        return d.toLocaleString('es-ES');
+    }
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str || '';
+        return div.innerHTML;
+    }
+
+    async function cerrarSesion() {
+        try {
+            await fetch('/api/logout', { method: 'POST' });
+        } catch (e) {
+            // Ignoramos el error, igual redirigimos al portal
+        }
+        window.location.href = '/';
+    }
+
+    cargarStats();
+    setInterval(cargarStats, 5000);
+</script>
+
+</body>
+</html>

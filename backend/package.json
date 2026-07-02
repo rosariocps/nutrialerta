@@ -1,0 +1,13 @@
+{
+  "name": "nutrialerta-web",
+  "version": "1.1.0",
+  "description": "Landing y backend REST de NutriAlerta con MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "mysql2": "^3.11.5"
+  }
+}

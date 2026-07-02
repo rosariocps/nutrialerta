@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ucsm-demo
+  namespace: "2023400192"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ucsm-demo
+  template:
+    metadata:
+      labels:
+        app: ucsm-demo
+    spec:
+      containers:
+      - name: ucsm-demo
+        image: rosarioacp/mi-app:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80

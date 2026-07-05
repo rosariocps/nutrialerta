@@ -1,0 +1,104 @@
+# =====================================================================
+# NutriAlerta - Despliegue de MySQL en Kubernetes
+# Namespace: 2023400192 (EPIS UCSM)
+# Credenciales inline por restricciones de permisos del cluster
+# =====================================================================
+
+---
+# PersistentVolumeClaim para que los datos sobrevivan al reinicio del pod
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+  namespace: "2023400192"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+
+---
+# Deployment de MySQL 8.0
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  namespace: "2023400192"
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      labels:
+        app: mysql
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3306
+              name: mysql
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "nutrialerta_root_2026"
+            - name: MYSQL_USER
+              value: "nutrialerta"
+            - name: MYSQL_PASSWORD
+              value: "nutrialerta_pass_2026"
+            - name: MYSQL_DATABASE
+              value: "nutrialerta"
+          volumeMounts:
+            - name: mysql-storage
+              mountPath: /var/lib/mysql
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          livenessProbe:
+            exec:
+              command:
+                - mysqladmin
+                - ping
+                - -h
+                - localhost
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            exec:
+              command:
+                - mysqladmin
+                - ping
+                - -h
+                - localhost
+            initialDelaySeconds: 15
+            periodSeconds: 5
+      volumes:
+        - name: mysql-storage
+          persistentVolumeClaim:
+            claimName: mysql-pvc
+
+---
+# Service interno para que el microservicio Node.js pueda conectarse
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: "2023400192"
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3306
+      targetPort: 3306
+      protocol: TCP
+      name: mysql
+  selector:
+    app: mysql

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriAlerta · Gestion MySQL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            background: #F9FAFB;
+            color: #1F2937;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #43A047 0%, #66BB6A 100%);
+            color: white;
+            padding: 28px 24px;
+            box-shadow: 0 4px 16px rgba(67, 160, 71, 0.2);
+        }
+        header .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        header h1 { font-size: 1.5rem; font-weight: 800; }
+        header .subtitulo { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
+        header .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        header .acciones { display: flex; gap: 12px; }
+        header .btn-header {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        header .btn-header:hover { background: rgba(255,255,255,0.28); }
+
+        main {
+            max-width: 1200px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: white;
+            padding: 6px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 24px;
+        }
+        .tab {
+            flex: 1;
+            padding: 14px 20px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+            color: #6B7280;
+        }
+        .tab.activo {
+            background: linear-gradient(135deg, #43A047 0%, #66BB6A 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(67,160,71,0.3);
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .panel-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .panel-header h2 {
+            font-size: 1.15rem;
+            color: #1F2937;
+        }
+        .panel-header .total {
+            background: #F3F4F6;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead th {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6B7280;
+            background: #F9FAFB;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        tbody td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #F3F4F6;
+            font-size: 0.9rem;
+        }
+        tbody tr:hover { background: #F9FAFB; }
+        tbody tr:last-child td { border-bottom: none; }
+
+        .badge-veredicto {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .badge-verde { background: #DCFCE7; color: #166534; }
+        .badge-amarillo { background: #FEF3C7; color: #92400E; }
+        .badge-rojo { background: #FEE2E2; color: #991B1B; }
+
+        .acciones-fila {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-accion {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-ver {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+        .btn-ver:hover { background: #BFDBFE; }
+        .btn-editar {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+        .btn-editar:hover { background: #FDE68A; }
+        .btn-eliminar {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        .btn-eliminar:hover { background: #FECACA; }
+
+        .empty {
+            padding: 60px 24px;
+            text-align: center;
+            color: #9CA3AF;
+        }
+        .empty h3 { font-size: 1.1rem; margin-bottom: 8px; color: #6B7280; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+        .modal-overlay.abierto { display: flex; }
+        .modal {
+            background: white;
+            border-radius: 12px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 { font-size: 1.1rem; }
+        .modal-cerrar {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #9CA3AF;
+        }
+        .modal-body {
+            padding: 24px;
+        }
+        .form-grupo {
+            margin-bottom: 16px;
+        }
+        .form-grupo label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #6B7280;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .form-grupo input, .form-grupo select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #E5E7EB;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+        .btn-primario {
+            background: linear-gradient(135deg, #43A047 0%, #66BB6A 100%);
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-secundario {
+            background: #F3F4F6;
+            color: #374151;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .detalle-seccion {
+            margin-bottom: 20px;
+        }
+        .detalle-seccion h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #6B7280;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .detalle-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .chip {
+            background: #F3F4F6;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #374151;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            transform: translateY(200px);
+            transition: transform 0.3s;
+            z-index: 200;
+        }
+        .toast.visible { transform: translateY(0); }
+        .toast.ok { background: #DCFCE7; color: #166534; }
+        .toast.error { background: #FEE2E2; color: #991B1B; }
+
+        .table-wrapper { overflow-x: auto; }
+
+        @media (max-width: 768px) {
+            table { font-size: 0.8rem; }
+            thead th, tbody td { padding: 10px 12px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="contenedor">
+            <div>
+                <h1>Gestion MySQL - NutriAlerta</h1>
+                <div class="subtitulo">Panel CRUD para administracion de datos relacionales</div>
+            </div>
+            <span class="badge">Panel privado - VPN UCSM</span>
+            <div class="acciones">
+                <a href="/admin" class="btn-header">Metricas</a>
+                <button class="btn-header" onclick="cerrarSesion()">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="tabs">
+            <button class="tab activo" data-tab="usuarios" onclick="cambiarTab('usuarios')">Usuarios</button>
+            <button class="tab" data-tab="favoritos" onclick="cambiarTab('favoritos')">Favoritos</button>
+            <button class="tab" data-tab="consumos" onclick="cambiarTab('consumos')">Consumos</button>
+        </div>
+
+        <div id="tab-usuarios" class="panel">
+            <div class="panel-header">
+                <h2>Usuarios registrados</h2>
+                <span class="total" id="total-usuarios">Cargando...</span>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Peso/Altura</th>
+                            <th>Dieta</th>
+                            <th>Consumos</th>
+                            <th>Favoritos</th>
+                            <th>Registrado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-usuarios"></tbody>
+                </table>
+            </div>
+            <div id="empty-usuarios" class="empty" style="display:none">
+                <h3>Sin usuarios registrados</h3>
+                <p>Cuando alguien complete su perfil desde la app, aparecera aqui.</p>
+            </div>
+        </div>
+
+        <div id="tab-favoritos" class="panel" style="display:none">
+            <div class="panel-header">
+                <h2>Favoritos de todos los usuarios</h2>
+                <span class="total" id="total-favoritos">Cargando...</span>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Producto</th>
+                            <th>Marca</th>
+                            <th>Codigo barras</th>
+                            <th>Nutri-Score</th>
+                            <th>Agregado</th>
+                            <th>Accion</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-favoritos"></tbody>
+                </table>
+            </div>
+            <div id="empty-favoritos" class="empty" style="display:none">
+                <h3>Sin favoritos registrados</h3>
+            </div>
+        </div>
+
+        <div id="tab-consumos" class="panel" style="display:none">
+            <div class="panel-header">
+                <h2>Historial de consumos</h2>
+                <span class="total" id="total-consumos">Cargando...</span>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Producto</th>
+                            <th>Marca</th>
+                            <th>Veredicto</th>
+                            <th>Azucar</th>
+                            <th>Sodio</th>
+                            <th>Fecha</th>
+                            <th>Accion</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-consumos"></tbody>
+                </table>
+            </div>
+            <div id="empty-consumos" class="empty" style="display:none">
+                <h3>Sin consumos registrados</h3>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modal-detalle">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Detalle</h3>
+                <button class="modal-cerrar" onclick="cerrarModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer" style="display:none"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let cacheUsuarios = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarUsuarios();
+        });
+
+        function cambiarTab(tab) {
+            document.querySelectorAll('.tab').forEach(b => b.classList.remove('activo'));
+            document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('activo');
+            document.getElementById('tab-usuarios').style.display = 'none';
+            document.getElementById('tab-favoritos').style.display = 'none';
+            document.getElementById('tab-consumos').style.display = 'none';
+            document.getElementById(`tab-${tab}`).style.display = 'block';
+            if (tab === 'usuarios') cargarUsuarios();
+            else if (tab === 'favoritos') cargarFavoritos();
+            else if (tab === 'consumos') cargarConsumos();
+        }
+
+        async function cargarUsuarios() {
+            const res = await fetch('/api/admin/usuarios', { credentials: 'include' });
+            const data = await res.json();
+            const tbody = document.getElementById('tbody-usuarios');
+            const empty = document.getElementById('empty-usuarios');
+            document.getElementById('total-usuarios').textContent = `${data.total} usuarios`;
+            cacheUsuarios = data.usuarios || [];
+            if (!data.usuarios || data.usuarios.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            tbody.innerHTML = data.usuarios.map(u => `
+                <tr>
+                    <td>${u.id}</td>
+                    <td><strong>${escapar(u.nombre)}</strong></td>
+                    <td>${escapar(u.email)}</td>
+                    <td>${u.peso_kg || '-'} kg / ${u.altura_cm || '-'} cm</td>
+                    <td>${escapar(u.dieta || '-')}</td>
+                    <td>${u.total_consumos}</td>
+                    <td>${u.total_favoritos}</td>
+                    <td>${formatFecha(u.fecha_registro)}</td>
+                    <td>
+                        <div class="acciones-fila">
+                            <button class="btn-accion btn-ver" onclick="verDetalleUsuario(${u.id})">Ver</button>
+                            <button class="btn-accion btn-editar" onclick="editarUsuario(${u.id})">Editar</button>
+                            <button class="btn-accion btn-eliminar" onclick="eliminarUsuario(${u.id})">Eliminar</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function cargarFavoritos() {
+            const res = await fetch('/api/admin/favoritos', { credentials: 'include' });
+            const data = await res.json();
+            const tbody = document.getElementById('tbody-favoritos');
+            const empty = document.getElementById('empty-favoritos');
+            document.getElementById('total-favoritos').textContent = `${data.total} favoritos`;
+            if (!data.favoritos || data.favoritos.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            tbody.innerHTML = data.favoritos.map(f => `
+                <tr>
+                    <td>${f.id}</td>
+                    <td>${escapar(f.usuario_nombre)}</td>
+                    <td>${escapar(f.nombre_producto || '-')}</td>
+                    <td>${escapar(f.marca || '-')}</td>
+                    <td><code>${escapar(f.codigo_barras)}</code></td>
+                    <td>${escapar(f.nutriscore || '-')}</td>
+                    <td>${formatFecha(f.fecha_agregado)}</td>
+                    <td>
+                        <button class="btn-accion btn-eliminar" onclick="eliminarFavorito(${f.id})">Eliminar</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function cargarConsumos() {
+            const res = await fetch('/api/admin/consumos?limit=100', { credentials: 'include' });
+            const data = await res.json();
+            const tbody = document.getElementById('tbody-consumos');
+            const empty = document.getElementById('empty-consumos');
+            document.getElementById('total-consumos').textContent =
+                `${data.total} de ${data.totalGeneral} totales`;
+            if (!data.consumos || data.consumos.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            tbody.innerHTML = data.consumos.map(c => `
+                <tr>
+                    <td>${c.id}</td>
+                    <td>${escapar(c.usuario_nombre)}</td>
+                    <td>${escapar(c.nombre_producto || '-')}</td>
+                    <td>${escapar(c.marca || '-')}</td>
+                    <td>${veredictoBadge(c.veredicto_color)}</td>
+                    <td>${c.azucar_100g || '-'} g</td>
+                    <td>${c.sodio_100g || '-'} g</td>
+                    <td>${formatFecha(c.fecha_consulta)}</td>
+                    <td>
+                        <button class="btn-accion btn-eliminar" onclick="eliminarConsumo(${c.id})">Eliminar</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function verDetalleUsuario(id) {
+            const res = await fetch(`/api/admin/usuarios/${id}`, { credentials: 'include' });
+            const data = await res.json();
+            if (!data.ok) return toast('Error al obtener detalle', 'error');
+            const u = data.usuario;
+            const html = `
+                <div class="detalle-seccion">
+                    <h4>Datos personales</h4>
+                    <p><strong>${escapar(u.nombre)}</strong> - ${escapar(u.email)}</p>
+                    <p>Firebase UID: <code>${escapar(u.firebase_uid)}</code></p>
+                    <p>Sexo: ${escapar(u.sexo || '-')} | Peso: ${u.peso_kg || '-'} kg | Altura: ${u.altura_cm || '-'} cm | Dieta: ${escapar(u.dieta || '-')}</p>
+                    <p>Fecha nacimiento: ${formatFecha(u.fecha_nacimiento)}</p>
+                </div>
+                <div class="detalle-seccion">
+                    <h4>Condiciones medicas (${data.condiciones.length})</h4>
+                    <div class="detalle-lista">
+                        ${data.condiciones.map(c => `<span class="chip">${escapar(c.condicion)}</span>`).join('') || '<em style="color:#9CA3AF">Ninguna</em>'}
+                    </div>
+                </div>
+                <div class="detalle-seccion">
+                    <h4>Alergias (${data.alergias.length})</h4>
+                    <div class="detalle-lista">
+                        ${data.alergias.map(a => `<span class="chip">${escapar(a.alergia)}</span>`).join('') || '<em style="color:#9CA3AF">Ninguna</em>'}
+                    </div>
+                </div>
+                <div class="detalle-seccion">
+                    <h4>Preferencias (${data.preferencias.length})</h4>
+                    <div class="detalle-lista">
+                        ${data.preferencias.map(p => `<span class="chip">${escapar(p.preferencia)}</span>`).join('') || '<em style="color:#9CA3AF">Ninguna</em>'}
+                    </div>
+                </div>
+                <div class="detalle-seccion">
+                    <h4>Ultimos consumos (${data.consumos.length})</h4>
+                    <div class="detalle-lista">
+                        ${data.consumos.slice(0, 5).map(c => `<span class="chip">${veredictoBadge(c.veredicto_color)} ${escapar(c.nombre_producto || 'sin nombre')}</span>`).join('') || '<em style="color:#9CA3AF">Ninguno</em>'}
+                    </div>
+                </div>
+                <div class="detalle-seccion">
+                    <h4>Ultimos favoritos (${data.favoritos.length})</h4>
+                    <div class="detalle-lista">
+                        ${data.favoritos.slice(0, 5).map(f => `<span class="chip">${escapar(f.nombre_producto || 'sin nombre')}</span>`).join('') || '<em style="color:#9CA3AF">Ninguno</em>'}
+                    </div>
+                </div>
+            `;
+            abrirModal(`Usuario #${id} - ${u.nombre}`, html);
+        }
+
+        function editarUsuario(id) {
+            const u = cacheUsuarios.find(x => x.id === id);
+            if (!u) return;
+            const html = `
+                <div class="form-grid">
+                    <div class="form-grupo">
+                        <label>Nombre</label>
+                        <input type="text" id="edit-nombre" value="${escaparInput(u.nombre)}">
+                    </div>
+                    <div class="form-grupo">
+                        <label>Email</label>
+                        <input type="email" id="edit-email" value="${escaparInput(u.email)}">
+                    </div>
+                    <div class="form-grupo">
+                        <label>Sexo</label>
+                        <select id="edit-sexo">
+                            <option value="">-</option>
+                            <option value="femenino" ${u.sexo === 'femenino' ? 'selected' : ''}>Femenino</option>
+                            <option value="masculino" ${u.sexo === 'masculino' ? 'selected' : ''}>Masculino</option>
+                            <option value="otro" ${u.sexo === 'otro' ? 'selected' : ''}>Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo">
+                        <label>Dieta</label>
+                        <input type="text" id="edit-dieta" value="${escaparInput(u.dieta || '')}">
+                    </div>
+                    <div class="form-grupo">
+                        <label>Peso (kg)</label>
+                        <input type="number" step="0.1" id="edit-peso" value="${u.peso_kg || ''}">
+                    </div>
+                    <div class="form-grupo">
+                        <label>Altura (cm)</label>
+                        <input type="number" id="edit-altura" value="${u.altura_cm || ''}">
+                    </div>
+                </div>
+            `;
+            const footer = `
+                <button class="btn-secundario" onclick="cerrarModal()">Cancelar</button>
+                <button class="btn-primario" onclick="guardarEdicionUsuario(${id})">Guardar</button>
+            `;
+            abrirModal(`Editar usuario #${id}`, html, footer);
+        }
+
+        async function guardarEdicionUsuario(id) {
+            const body = {
+                nombre: document.getElementById('edit-nombre').value.trim(),
+                email: document.getElementById('edit-email').value.trim(),
+                sexo: document.getElementById('edit-sexo').value,
+                dieta: document.getElementById('edit-dieta').value.trim(),
+                peso_kg: parseFloat(document.getElementById('edit-peso').value) || null,
+                altura_cm: parseInt(document.getElementById('edit-altura').value) || null
+            };
+            const res = await fetch(`/api/admin/usuarios/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            if (data.ok) {
+                toast('Usuario actualizado', 'ok');
+                cerrarModal();
+                cargarUsuarios();
+            } else {
+                toast(data.error || 'Error al actualizar', 'error');
+            }
+        }
+
+        async function eliminarUsuario(id) {
+            if (!confirm('¿Eliminar este usuario Y todos sus favoritos, consumos, condiciones, alergias y preferencias? Esta accion no se puede deshacer.')) return;
+            const res = await fetch(`/api/admin/usuarios/${id}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            });
+            const data = await res.json();
+            if (data.ok) {
+                toast('Usuario eliminado', 'ok');
+                cargarUsuarios();
+            } else {
+                toast(data.error || 'Error al eliminar', 'error');
+            }
+        }
+
+        async function eliminarFavorito(id) {
+            if (!confirm('¿Eliminar este favorito?')) return;
+            const res = await fetch(`/api/admin/favoritos/${id}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            });
+            const data = await res.json();
+            if (data.ok) {
+                toast('Favorito eliminado', 'ok');
+                cargarFavoritos();
+            } else {
+                toast(data.error || 'Error al eliminar', 'error');
+            }
+        }
+
+        async function eliminarConsumo(id) {
+            if (!confirm('¿Eliminar este consumo?')) return;
+            const res = await fetch(`/api/admin/consumos/${id}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            });
+            const data = await res.json();
+            if (data.ok) {
+                toast('Consumo eliminado', 'ok');
+                cargarConsumos();
+            } else {
+                toast(data.error || 'Error al eliminar', 'error');
+            }
+        }
+
+        async function cerrarSesion() {
+            await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+            window.location.href = '/login';
+        }
+
+        function abrirModal(titulo, htmlBody, footer = '') {
+            document.getElementById('modal-titulo').textContent = titulo;
+            document.getElementById('modal-body').innerHTML = htmlBody;
+            const footerEl = document.getElementById('modal-footer');
+            if (footer) {
+                footerEl.innerHTML = footer;
+                footerEl.style.display = 'flex';
+            } else {
+                footerEl.style.display = 'none';
+            }
+            document.getElementById('modal-detalle').classList.add('abierto');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-detalle').classList.remove('abierto');
+        }
+
+        function toast(mensaje, tipo = 'ok') {
+            const t = document.getElementById('toast');
+            t.textContent = mensaje;
+            t.className = `toast visible ${tipo}`;
+            setTimeout(() => t.classList.remove('visible'), 2800);
+        }
+
+        function veredictoBadge(color) {
+            if (!color) return '-';
+            const cls = { VERDE: 'badge-verde', AMARILLO: 'badge-amarillo', ROJO: 'badge-rojo' }[color] || '';
+            return `<span class="badge-veredicto ${cls}">${color}</span>`;
+        }
+
+        function escapar(s) {
+            if (s == null) return '';
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function escaparInput(s) {
+            if (s == null) return '';
+            return String(s).replace(/"/g, '&quot;');
+        }
+
+        function formatFecha(fecha) {
+            if (!fecha) return '-';
+            try {
+                return new Date(fecha).toLocaleString('es-PE', {
+                    year: 'numeric', month: '2-digit', day: '2-digit',
+                    hour: '2-digit', minute: '2-digit'
+                });
+            } catch (e) {
+                return fecha;
+            }
+        }
+
+        document.getElementById('modal-detalle').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-detalle') cerrarModal();
+        });
+    </script>
+</body>
+</html>
